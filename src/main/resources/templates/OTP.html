@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+
+</head>
+<body>
+	
+	<section>
+	<div class="container d-flex justify-content-center  vh-50 mt-5">
+	<div class="card p-4 shadow" style="width: 22rem;">
+	<h4 class="text-center mb-4">OTP</h4>
+	<form  th:action="@{/OTP-check}" method="post">
+		<div th:if="${session.message}" th:classappend="${session.message.type}" class="alert"><p th:text="${session.message.content}"></p></div>
+	<div class="mb-3">
+	<label for="OTP" class="form-label">Enter OTP</label>
+	<input type="number" class="form-control" placeholder="Enter your OTP" name="OTP" required>
+	</div>
+	<button type="submit" >Verify</button>	
+	</form>
+	</div>
+	</div>
+</section>
+	
+	
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="normal/normal_base::layout(~{::section})">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Contacts</title>
+
+  <!-- Bootstrap CSS (assumed included in your base layout) -->
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+<section>
+	<div th:if="${session.message}" th:classappend="${session.message.type}" class="alert alert-primary" role="alert">
+						  <p th:text="${session.message.content}"></p>
+
+						</div>
+  <div class="card m-3 shadow">
+    <div class="card-body">
+      <h1 class="text-center mb-4">Your Contacts</h1>
+	  <div class="search-container my-4">
+	    <input  onkeyup="search()"   type="text" id="search-input"   name="search"  placeholder="search Your Contacts" class="form-control">
+		<div class="search-result">
+			<!-- showing dyanamic data to user-->
+		</div>
+	  </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th scope="col">Contact ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="c : ${contacts}">
+				
+              <th scope="row" th:text="'SCM2025' + ${c.c_id}">SCM2025001</th>
+			  
+              <td><img src="#" class="my_profile_image"   th:src="@{'/image/'+${c.image}} " alt="profile"><span th:text="${c.name}"</td>
+			  
+              <td > <a href="#" th:href="@{'/user/'+${c.c_id}+'/contact'}" <span th:text="${c.email}"></span></td>
+			  
+              <td th:text="${c.phone}">1234567890</td>
+			  
+              <td>
+                <a th:href="@{'/user/'+${c.c_id}+'/contact'}" class="btn btn-sm btn-info text-white me-1" title="View">
+                  <i class="bi bi-eye"></i>
+                </a>
+                <a th:href="@{'/user/update/'+${c.c_id}}" class="btn btn-sm btn-warning text-white me-1" title="Edit">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+                <a th:href="@{'/user/delete/'+${c.c_id}}" class="btn btn-sm btn-danger" title="Delete"
+                   onclick="return confirm('Are you sure you want to delete this contact?');">
+                  <i class="bi bi-trash"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Page navigation example" th:if="${totalpage > 1}">
+    <ul class="pagination justify-content-center">
+
+      <!-- Previous -->
+      <li class="page-item" th:if="${currentpage != 0}">
+        <a class="page-link" th:href="@{(${currentpage - 1})}">Previous</a>
+      </li>
+
+      <!-- Page Numbers -->
+      <li class="page-item"
+          th:each="i : ${#numbers.sequence(1, totalpage)}"
+          th:classappend="${currentpage == i - 1} ? 'active'">
+        <a class="page-link" th:href="@{ (${i - 1})}" th:text="${i}">1</a>
+      </li>
+
+      <!-- Next -->
+      <li class="page-item" th:if="${currentpage + 1 != totalpage}">
+        <a class="page-link" th:href="@{ (${currentpage + 1})}">Next</a>
+      </li>
+
+    </ul>
+  </nav>
+
+
+</section>
+</body>
+</html>

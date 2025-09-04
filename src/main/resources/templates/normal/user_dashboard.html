@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/normal_base::layout(~{::section})">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+
+</head>
+<body>
+	
+	<section>
+	  <div class="container mt-5">
+	    <div class="card shadow">
+	      <div class="card-body text-center">
+	        <h1 class="display-4">Welcome to Smart Contact Manager</h1>
+	        <p class="lead">Manage your contacts smartly and securely!</p>
+
+	        <div class="mt-4">
+	          <a th:href="@{/user/add-contact}" class="btn btn-outline-primary me-2">Add Contact</a>
+	          <a th:href="@{/user/show_contact/0}" class="btn btn-outline-primary">View Contact</a>
+	        </div>
+
+	        <hr class="my-4">
+
+	        <p class="text-muted">Securely store and organize your contact details in one place.</p>
+	      </div>
+	    </div>
+	  </div>
+	</section>
+ 
+</body>
+</html>

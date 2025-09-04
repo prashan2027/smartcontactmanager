@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="normal/normal_base::layout(~{::section})">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+</head>
+
+<body>
+<section>
+  <div class="container mt-4">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h3 class="text-center">Your Profile</h3>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          
+          <!-- Profile Image -->
+          <div class="col-md-4 text-center">
+            <img th:src="@{'/image/'+${user.imageurl}}" class="img-thumbnail round-circle" width="150" height="150" alt="Profile Image">
+          </div>
+          
+          <!-- User Details -->
+          <div class="col-md-8">
+            <h4>Name: <span th:text="${user.name}">John Doe</span></h4>
+            <h5>Email: <span th:text="${user.email}">john@example.com</span></h5>
+            <h5>Role: <span th:text="${user.role}">ROLE_USER</span></h5>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
